@@ -16,9 +16,9 @@ eliminar(id){
 //para armar la tabla de la planilla con una fila por fecha,una columna por destino y una fila de totales
 tabla(){
   const filas = {};
-  const totales = Object.fromEntries(this.destinos.map(d => [d,0]));
+  const totales = Object.fromEntries(this.destinos.map(d => [d,0])); // crea un objeto del estilo {destino1: 0, destino2: 0, ...}
   for(const s of this.salidas){
-    filas[s.fecha] ??= Object.fromEntries(this.destinos.map(d => [d,0]));
+    filas[s.fecha] ??= Object.fromEntries(this.destinos.map(d => [d,0]));// ??= retorna el valor de la izquierda salvo que sea null o undefined
     filas[s.fecha][s.destino] += s.totalCabezales();
     totales[s.destino] += s.totalCabezales();
   }

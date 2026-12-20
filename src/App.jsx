@@ -1,10 +1,13 @@
-function App() {
+import {CampoCantidad} from "./componentes/campoCantidad.jsx"
+import {FormularioSalida} from "./componentes/FormularioSalida.jsx"
+
+export default function App() {
   return (
     <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
-      <h1>Lavadero - Panel de Control</h1>
-      <p>Bienvenido. Acá vamos a armar el formulario para el ingreso de ropa.</p>
+    <h1>LAVADERO LAS TORRES</h1>
+    <FormularioSalida tamano="" valor=""/>
     </div>
+    
   );
 }
 
-export default App;
