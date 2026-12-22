@@ -7,7 +7,6 @@ export default function App() {
     <h1>LAVADERO LAS TORRES</h1>
     <FormularioSalida tamano="" valor=""/>
     </div>
-    
   );
 }
 

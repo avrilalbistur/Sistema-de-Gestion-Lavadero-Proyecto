@@ -1,5 +1,7 @@
 //tamaños de los juegos
 export const TAMANOS = [50,58,66,46,42,54];
+export const DESTINOS = ["Montevideo","Rivera", "Artigas", "Tacuarembo"]
+
 
 export class Salida {
   //Atributos y constructor
@@ -12,8 +14,10 @@ export class Salida {
 
   //Propiedades
   totalCabezales(){
-    return Object.entries(this.juegos).reduce((suma,[tamano,cantidad])=> suma + Number(tamano) * cantidad,0);
-    //Object.entries(this.juegos) convierte el objeto de juegos en un array de pares[clave,valor] la clave sale como texto
-    //.reduce(...) recorre un array y lo va acumulando en un solo valor. recibe una funcion que se ejecuta po cada elemento y un valor inicial ( 0 acá)
+    return totalDeJuegos(this.juegos);
   }
+}
+
+export function totalDeJuegos(juegos){
+  return Object.entries(juegos).reduce((suma,[tamano,cantidad])=> suma + Number(tamano) * cantidad,0);
 }
