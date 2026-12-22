@@ -1,8 +1,8 @@
 import { useState } from "react"
-import {TAMANOS, totalDeJuegos, DESTINOS} from "../domain/Salida"
+import {TAMANOS, totalDeJuegos, DESTINOS, Salida,} from "../domain/Salida"
 import { CampoCantidad } from "./campoCantidad";
 
-export function FormularioSalida(){
+export function FormularioSalida({ onAgregar}){
   //memoria
   const [cantidades, setCantidades] = useState({});
   const [dia, setDia] = useState(hoy);
@@ -13,14 +13,19 @@ export function FormularioSalida(){
     setCantidades(anterior => ({...anterior, [tamano]: valor }));
   }
 
+  function handleSubmit(evento){
+    evento.preventDefault();
+    let fecha = hoy();
+    let salida = new Salida({ fecha,destino,juegos})
+    onAgregar(salida);
+    setCantidades({})
+  }
+
   function hoy(){
     return new Date().toLocaleDateString('sv-SE');
   }
 
-  function handleSubmit(evento){
-    evento.preventDefault();
-    let Salida = new Salida({fecha,destino,juegos})
-  }
+  
 
   //datos calculados
   const juegos = Object.fromEntries(TAMANOS.map(tamano => [tamano, Number(cantidades[tamano]) || 0]));
